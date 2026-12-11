@@ -448,4 +448,13 @@ contract ValueRegistryTest is DssTest {
         vm.expectRevert("ValueRegistry/index-out-of-bounds");
         registry.get(0);
     }
+
+    function testLastAdminCanRevokeOwnAuthorization() public {
+        registry.deny(address(this));
+
+        assertEq(registry.wards(address(this)), 0);
+
+        vm.expectRevert("ValueRegistry/not-authorized");
+        registry.rely(address(0x1234));
+    }
 }
